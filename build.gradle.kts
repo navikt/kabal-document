@@ -3,14 +3,14 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
 
-val mockkVersion = "1.14.12"
+val mockkVersion = "1.14.13"
 val ktlintVersion = "1.8.0"
 val h2Version = "1.4.200"
 val klageAuthVersion = "0.4.0"
 val logstashVersion = "9.0"
 val springMockkVersion = "5.0.1"
-val springDocVersion = "3.2.0"
-val shedlockVersion = "7.11.0"
+val springDocVersion = "3.2.1"
+val shedlockVersion = "7.12.0"
 val archunitVersion = "1.5.1"
 val ehcacheVersion = "3.12.0"
 val kodeverkVersion = "3.4.2"
@@ -28,14 +28,14 @@ repositories {
 }
 
 plugins {
-    val kotlinVersion = "2.4.21"
-    id("org.springframework.boot") version "4.1.2"
+    val kotlinVersion = "2.5.0"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
     kotlin("jvm") version kotlinVersion
     kotlin("plugin.spring") version kotlinVersion
     kotlin("plugin.jpa") version kotlinVersion
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
-    id("dev.detekt") version "2.0.0-alpha.6"
+    id("dev.detekt") version "2.0.0-alpha.7"
     idea
 }
 
