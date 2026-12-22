@@ -11,6 +11,7 @@ import no.nav.klage.kodeverk.Tema
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import java.time.LocalDate
 import java.util.UUID
 import no.nav.klage.kodeverk.Sakstype as KodeverkSakstype
 
@@ -133,6 +134,41 @@ internal class JoarkMapperTest {
 
         val json = JournalfoeringService.ourJacksonObjectMapper.writeValueAsString(journalpost)
         assertThat(json).doesNotContain("fagsakid", "fagsaksystem", "arkivsaksnummer")
+    }
+
+    @Test
+    fun `journalpost JSON sent to Joark keeps format`() {
+        val journalpost =
+            JournalpostPartial(
+                journalposttype = JournalpostType.INNGAAENDE,
+                tema = Tema.OPP,
+                behandlingstema = "behandlingstema",
+                tittel = "Tittel",
+                kanal = Kanal.NAV_NO,
+                avsenderMottaker =
+                    JournalpostAvsenderMottaker(
+                        id = "01011012345",
+                        idType = AvsenderMottakerIdType.FNR,
+                        navn = "Test Person",
+                        land = null,
+                    ),
+                journalfoerendeEnhet = "4291",
+                eksternReferanseId = null,
+                datoMottatt = LocalDate.of(2024, 1, 2),
+                bruker = Bruker(id = "20022012345", idType = BrukerIdType.FNR),
+                sak = Sak(sakstype = Sakstype.FAGSAK, fagsaksystem = FagsaksSystem.FS36, fagsakid = "fagsak-1"),
+                tilleggsopplysninger = listOf(Tilleggsopplysning(nokkel = "nokkel", verdi = "verdi")),
+            )
+
+        val json = JournalfoeringService.ourJacksonObjectMapper.writeValueAsString(journalpost)
+        assertThat(json).isEqualTo(
+            """{"journalposttype":"INNGAAENDE","tema":"OPP","behandlingstema":"behandlingstema","tittel":"Tittel","kanal":"NAV_NO",""" +
+                """"avsenderMottaker":{"id":"01011012345","idType":"FNR","navn":"Test Person","land":null},""" +
+                """"journalfoerendeEnhet":"4291","eksternReferanseId":null,"datoMottatt":"2024-01-02",""" +
+                """"bruker":{"id":"20022012345","idType":"FNR"},""" +
+                """"sak":{"sakstype":"FAGSAK","fagsaksystem":"FS36","fagsakid":"fagsak-1"},""" +
+                """"tilleggsopplysninger":[{"nokkel":"nokkel","verdi":"verdi"}]}""",
+        )
     }
 
     @Test

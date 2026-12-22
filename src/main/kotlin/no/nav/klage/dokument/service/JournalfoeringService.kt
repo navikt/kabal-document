@@ -1,7 +1,5 @@
 package no.nav.klage.dokument.service
 
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import no.nav.klage.dokument.clients.joark.JoarkClient
 import no.nav.klage.dokument.clients.joark.JoarkMapper
 import no.nav.klage.dokument.clients.joark.JournalpostResponse
@@ -17,12 +15,12 @@ import no.nav.klage.dokument.exceptions.JournalpostNotFoundException
 import no.nav.klage.dokument.util.getLogger
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Service
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.nio.file.Files
-import java.text.SimpleDateFormat
 import java.time.LocalDateTime
 import java.util.Base64
 
@@ -36,10 +34,7 @@ class JournalfoeringService(
         @Suppress("JAVA_CLASS_ON_COMPANION")
         private val logger = getLogger(javaClass.enclosingClass)
 
-        val ourJacksonObjectMapper =
-            jacksonObjectMapper()
-                .registerModule(JavaTimeModule())
-                .setDateFormat(SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSSSS"))
+        val ourJacksonObjectMapper = jacksonObjectMapper()
     }
 
     fun createJournalpostAsSystemUser(
