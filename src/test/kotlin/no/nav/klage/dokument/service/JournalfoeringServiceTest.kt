@@ -1,7 +1,5 @@
 package no.nav.klage.dokument.service
 
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
@@ -26,8 +24,8 @@ import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.io.File
-import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.util.UUID
 
@@ -134,10 +132,6 @@ internal class JournalfoeringServiceTest {
     @Test
     @Disabled
     fun `test new file regime`() {
-        val jacksonObjectMapper = jacksonObjectMapper()
-        jacksonObjectMapper.registerModule(JavaTimeModule())
-        jacksonObjectMapper.dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSSSS")
-
         val mellomlagerService = mockk<MellomlagerService>()
         val journalfoeringService =
             JournalfoeringService(
